@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Object-aware SO-101 co-design with Transformer Transformer. CMSC848X final project by Jayden John and Rishi Mehta.">
+  <title>Weight Weights | CMSC848X</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Weight Weights</h1>
+      <p class="subtitle">Object-aware robot co-design with Transformer Transformer</p>
+      <p class="byline">Jayden John and Rishi Mehta</p>
+      <p class="affiliation">University of Maryland · CMSC848X · Fall 2026</p>
+      <nav aria-label="Project files">
+        <a href="assets/Weight_Weights_Report.pdf">Paper</a>
+        <a href="https://github.com/Jumpy-display/cmsc848x-weight-weights">Code and results</a>
+        <a href="https://github.com/Jumpy-display/cmsc848x-weight-weights/releases/tag/v1.0.0">Checkpoints</a>
+        <a href="assets/weight-weights.bib" download>BibTeX</a>
+      </nav>
+    </header>
+
+    <section class="overview" aria-labelledby="overview">
+      <div>
+        <h2 id="overview">Overview</h2>
+        <p>Following a demonstrated hand path can still leave a can crushed or a drawer stuck. We extend <a href="https://transformer-transformer.github.io/">Transformer Transformer</a> with object properties such as mass, fragility, and resistance, then test the resulting SO-101 designs in MuJoCo.</p>
+        <p>On confirmation demonstrations, simulating 8 of 64 generated designs per search improved Grip utility by <strong>31.0 points</strong> over the stock arm and Drawer utility by <strong>8.7 points</strong> over CMA-ES, which used 64 selection simulations.</p>
+      </div>
+      <figure class="robot">
+        <img src="assets/so101.jpg" width="1189" height="1021" alt="Yellow SO-101 robot arm with its gripper open">
+        <figcaption>SO-101 arm rendered in MuJoCo.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="tasks">
+      <h2 id="tasks">Tasks</h2>
+      <div class="tasks">
+        <figure>
+          <video controls playsinline preload="metadata" poster="assets/place.jpg" width="960" height="540" aria-label="Place simulation replay">
+            <source src="assets/place.mp4" type="video/mp4">
+            <a href="assets/place.mp4">Download the place replay</a>
+          </video>
+          <figcaption><strong>Place.</strong> Vary wrist spring stiffness to place the can upright without crushing it.</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="metadata" poster="assets/grip.jpg" width="960" height="540" aria-label="Grip simulation replay">
+            <source src="assets/grip.mp4" type="video/mp4">
+            <a href="assets/grip.mp4">Download the grip replay</a>
+          </video>
+          <figcaption><strong>Grip.</strong> Adjust jaw strength and squeeze to handle fragile and heavy cans.</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="metadata" poster="assets/drawer.jpg" width="960" height="540" aria-label="Drawer simulation replay">
+            <source src="assets/drawer.mp4" type="video/mp4">
+            <a href="assets/drawer.mp4">Download the drawer replay</a>
+          </video>
+          <figcaption><strong>Drawer.</strong> Tune servo limits to open drawers with different resistance.</figcaption>
+        </figure>
+      </div>
+      <p class="note">MuJoCo simulation replays.</p>
+    </section>
+
+    <section aria-labelledby="method">
+      <h2 id="method">Method</h2>
+      <p>We trained the model on 40,000 simulated episodes across 4,000 designs. At inference, a hand path and object description condition the generation of 64 designs. A task-specific scorer ranks the pool. We simulate the top eight, select the highest-utility arm, and score it in a separate rollout.</p>
+    </section>
+
+    <section aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <p>In the scripted Lift and Drawer tests, 83–100% of the best-tracking tenth failed. The model’s predicted object outcomes also ranked candidates near chance (ROC AUC 0.49–0.53). Grounding selection in simulation revealed stronger candidates in the same pools.</p>
+      <div class="plots">
+        <figure>
+          <img src="assets/tracking-gap.png" width="1149" height="642" loading="lazy" alt="Failure rates for all designs and the designs with the lowest tracking error">
+          <figcaption>Failure rates in the scripted tracking tests.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/candidate-pool.png" width="1149" height="629" loading="lazy" alt="Best-in-pool utility was 69.4 on Grip and 72.9 on Drawer, above the tracking-based picks in the broader evaluation">
+          <figcaption>Best-in-pool utility uses 36 sampled searches per task. The other bars use the broader evaluation set.</figcaption>
+        </figure>
+      </div>
+      <table>
+        <caption>Confirmation results in utility points</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">Baseline</th><th scope="col">Demos</th><th scope="col">Gain <span>(95% CI)</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Grip</th><td>Stock SO-101</td><td>30</td><td>+31.0 <span>[23.0, 39.9]</span></td></tr>
+          <tr><th scope="row">Drawer</th><td>CMA-ES</td><td>20</td><td>+8.7 <span>[0.9, 16.5]</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note">All evaluations are in simulation. Physical testing remains future work.</p>
+    </section>
+  </main>
+</body>
+</html>
