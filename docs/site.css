@@ -11,7 +11,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-size: 1rem; line-height: 1.65; }
 main { width: min(100% - 2.5rem, 55rem); margin: 0 auto; padding: 3.35rem 0 3rem; }
-h1, h2, p, figure { margin: 0; }
+h1, h2, h3, p, figure { margin: 0; }
 a { color: var(--link); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
@@ -31,29 +31,27 @@ section p + p { margin-top: .65rem; }
 .overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .5fr); gap: 1.8rem; align-items: center; }
 .robot img { max-height: 190px; object-fit: contain; margin: 0 auto; }
 .robot figcaption { text-align: center; }
-.tasks, .plots { display: grid; gap: 1rem; }
-.tasks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.plots { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.25rem 0; gap: 1.5rem; }
-.tasks video, .plots img { display: block; width: 100%; height: auto; }
+.tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.tasks video { display: block; width: 100%; height: auto; }
 .tasks video { aspect-ratio: 16 / 9; background: #f5f6f7; }
 figcaption, .note { color: var(--muted); font-size: .87rem; line-height: 1.45; }
 figcaption { margin-top: .4rem; }
 figcaption strong { color: #22252a; }
 .note { margin-top: .65rem; }
 
-table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
-caption { text-align: left; font-weight: 650; margin-bottom: .25rem; }
-th, td { text-align: left; padding: .43rem .6rem; border-bottom: 1px solid var(--rule); }
-th:first-child, td:first-child { padding-left: 0; }
-thead th { border-top: 1px solid var(--rule); }
-td span { color: var(--muted); white-space: nowrap; }
+.result { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; align-items: start; margin: 1.5rem 0; }
+.result h3 { font-size: 1.08rem; line-height: 1.35; margin-bottom: .4rem; }
+.result img { width: 100%; }
+
+@media (max-width: 700px) {
+  .result { grid-template-columns: 1fr; gap: .75rem; }
+}
 
 @media (max-width: 570px) {
   main { width: calc(100% - 2rem); padding-top: 2.25rem; }
   header { padding-bottom: 1.4rem; }
-  .overview, .plots { grid-template-columns: 1fr; gap: .9rem; }
+  .overview { grid-template-columns: 1fr; gap: .9rem; }
   .tasks { grid-template-columns: 1fr; gap: 1.15rem; }
   .tasks video { max-width: 35rem; }
   section { padding: 1.35rem 0; }
-  th, td { padding-inline: .3rem; }
 }

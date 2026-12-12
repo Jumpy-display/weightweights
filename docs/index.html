@@ -69,25 +69,40 @@
 
     <section aria-labelledby="results">
       <h2 id="results">Results</h2>
-      <p>In the scripted Lift and Drawer tests, 83–100% of the best-tracking tenth failed. The model’s predicted object outcomes also ranked candidates near chance (ROC AUC 0.49–0.53). Grounding selection in simulation revealed stronger candidates in the same pools.</p>
-      <div class="plots">
+      <p>In the scripted Lift and Drawer tests, 83–100% of the designs in the best-tracking tenth failed, compared with 37–62% across all designs. The model’s predicted object outcomes ranked candidate success near chance (ROC AUC 0.49–0.53). Simulating the generated candidates revealed higher-utility designs in the same pools.</p>
+
+      <div class="result">
+        <div>
+          <h3>What object tokens added</h3>
+          <p>With tracking-based selection, the object-aware model gained 43.5 utility points on Place, 13.0 on Grip, and 17.7 on Drawer over the object-blind model. Swapping the object description within each task yielded inconclusive effects for the original model. In a pilot trained on suitable hardware–object pairs, correct descriptions helped Place, had an uncertain effect on Grip, and reduced Drawer utility.</p>
+        </div>
         <figure>
-          <img src="assets/tracking-gap.png" width="1149" height="642" loading="lazy" alt="Failure rates for all designs and the designs with the lowest tracking error">
-          <figcaption>Failure rates in the scripted tracking tests.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/candidate-pool.png" width="1149" height="629" loading="lazy" alt="Best-in-pool utility was 69.4 on Grip and 72.9 on Drawer, above the tracking-based picks in the broader evaluation">
-          <figcaption>Best-in-pool utility uses 36 sampled searches per task. The other bars use the broader evaluation set.</figcaption>
+          <img src="assets/tokens.png" width="994" height="764" loading="lazy" alt="Utility differences with 95% confidence intervals. Aware versus blind favored the aware model on all three tasks. In the linked-data swap, Place gained 6.2 points and Drawer lost 8.3 points.">
+          <figcaption>Object-token comparisons with 95% confidence intervals. The swap tests changed the description while keeping the simulated object fixed. <a href="assets/tokens.pdf" aria-label="View object-token comparisons PDF">View PDF</a></figcaption>
         </figure>
       </div>
-      <table>
-        <caption>Confirmation results in utility points</caption>
-        <thead><tr><th scope="col">Task</th><th scope="col">Baseline</th><th scope="col">Demos</th><th scope="col">Gain <span>(95% CI)</span></th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Grip</th><td>Stock SO-101</td><td>30</td><td>+31.0 <span>[23.0, 39.9]</span></td></tr>
-          <tr><th scope="row">Drawer</th><td>CMA-ES</td><td>20</td><td>+8.7 <span>[0.9, 16.5]</span></td></tr>
-        </tbody>
-      </table>
+
+      <div class="result">
+        <div>
+          <h3>Shortlist performance in development</h3>
+          <p>On fresh searches using the same development demonstrations, the eight-simulation shortlist scored 100.0 points on Place, 55.3 on Grip, and 55.5 on Drawer. It gained 50.0 points over the stock arm on Place and 30.3 on Grip, and it gained 13.6 over CMA-ES on Drawer. Place succeeded in all 216 searches, which reused four motion recordings.</p>
+        </div>
+        <figure>
+          <img src="assets/validation.png" width="994" height="576" loading="lazy" alt="Mean utility for shortlist, stock, CMA-ES, and tracking. Place: 100.0, 50.0, 95.8, and 67.1. Grip: 55.3, 25.0, 58.3, and 17.3. Drawer: 55.5, 50.0, 41.9, and 7.4.">
+          <figcaption>Mean utility on development demonstrations. Comparisons with tracking are descriptive. <a href="assets/validation.pdf" aria-label="View development validation PDF">View PDF</a></figcaption>
+        </figure>
+      </div>
+
+      <div class="result">
+        <div>
+          <h3>Confirmation on separate demonstrations</h3>
+          <p>The shortlist gained <strong>31.0 points over the stock SO-101</strong> on 30 Grip demonstrations and <strong>8.7 points over CMA-ES</strong> on 20 held-out Drawer demonstrations. The shortlist used 8 selection simulations per search, and CMA-ES used 64. For Drawer, selecting on the true object gained an estimated 3.9 points over selecting on average utility across both objects, with a 95% confidence interval that included zero.</p>
+        </div>
+        <figure>
+          <img src="assets/confirmation.png" width="994" height="418" loading="lazy" alt="Utility gains with 95% confidence intervals. Grip shortlist versus stock: +31.0 [23.0, 39.9]. Drawer shortlist versus CMA-ES: +8.7 [0.9, 16.5]. Drawer true versus average object: +3.9 [−2.7, 10.2].">
+          <figcaption>Paired utility differences on separate demonstrations with 95% confidence intervals. <a href="assets/confirmation.pdf" aria-label="View confirmation results PDF">View PDF</a></figcaption>
+        </figure>
+      </div>
       <p class="note">All evaluations are in simulation. Physical testing remains future work.</p>
     </section>
   </main>
